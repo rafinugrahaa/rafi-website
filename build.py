@@ -15,10 +15,10 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 import content as c  # noqa: E402
 
-# Keep False until Rafi approves the launch: it asks search engines not to list the site.
-LIVE = False
+# True lets search engines list the site.
+LIVE = True
 # The final web address, for example "https://example.com". Needed for link previews and the sitemap.
-SITE_URL = ""
+SITE_URL = "https://portfolio.rafinugraha.workers.dev"
 
 # file, page title, description for search results, content, next page, is it a story?
 STORY_NAMES = {
@@ -107,7 +107,7 @@ def head(key, title, description):
     if not LIVE:
         tags.append('<meta name="robots" content="noindex">')
     if SITE_URL:
-        url = f"{SITE_URL}/" if key == "index" else f"{SITE_URL}/{key}.html"
+        url = f"{SITE_URL}/" if key == "index" else f"{SITE_URL}/{key}"
         tags.append(f'<link rel="canonical" href="{url}">')
         tags.append(f'<meta property="og:url" content="{url}">')
     if key == "index":
@@ -149,7 +149,7 @@ def build_site():
     (out / "404.html").write_text(document(head("404", "Page not found", "This page does not exist."), body("404", lost, None, False)))
     (out / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if LIVE else "Disallow: /\n") + (f"Sitemap: {SITE_URL}/sitemap.xml\n" if SITE_URL else ""))
     if SITE_URL:
-        urls = "".join(f"<url><loc>{SITE_URL}/{'' if p[0] == 'index' else p[0] + '.html'}</loc></url>" for p in PAGES)
+        urls = "".join(f"<url><loc>{SITE_URL}/{'' if p[0] == 'index' else p[0]}</loc></url>" for p in PAGES)
         (out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     return out
 

@@ -16,6 +16,6 @@ To look at it on your own computer, run `python -m http.server -d dist` and open
 
 `python build.py --preview` makes the private click-through version in `preview/`.
 
-## Before launch
+## Publishing
 
-In `build.py`, set `SITE_URL` to the final address and `LIVE = True`. Until then the pages ask search engines not to list them.
+The site is live at https://portfolio.rafinugraha.workers.dev. Cloudflare publishes `dist/` each time a change reaches the `main` branch on GitHub, so run `python build.py` before uploading a change. `wrangler.jsonc` holds the Cloudflare settings.
