@@ -1,6 +1,6 @@
 # Rafi Nugraha's website
 
-Twelve plain web pages. No database, no accounts and no tracking, so it can be hosted for free.
+Twelve plain web pages. No database and no accounts, so it can be hosted for free. Visits are counted with Cloudflare Web Analytics, which uses no cookies.
 
 - `src/content.py`: all the words and page layouts. Change text here.
 - `src/style.css`: colours, sizes and how pages adapt to phones.

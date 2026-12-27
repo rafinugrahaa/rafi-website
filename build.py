@@ -124,6 +124,10 @@ def head(key, title, description):
     return "\n".join(tags)
 
 
+# Cloudflare Web Analytics: counts visits without cookies. Only the published site uses it.
+COUNTER = """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "872e65fe2a4a4af8bed1feb591ce7c40"}'></script>"""
+
+
 def document(head_html, body_html):
     return f'<!DOCTYPE html>\n<html lang="en">\n<head>\n{head_html}\n</head>\n<body>\n{body_html}\n</body>\n</html>\n'
 
@@ -139,14 +143,14 @@ def build_site():
     out = ROOT / "dist"
     copy_files(out)
     for key, title, description, render, nxt, is_story in PAGES:
-        html = document(head(key, title, description), body(key, render(), nxt, is_story))
+        html = document(head(key, title, description), body(key, render(), nxt, is_story) + "\n" + COUNTER)
         (out / f"{key}.html").write_text(html)
     lost = """<main class="lost">
 <h1>This page does not exist</h1>
 <p class="lead">The link may be old or mistyped.</p>
 <a class="btn" href="index.html">Go to the home page</a>
 </main>"""
-    (out / "404.html").write_text(document(head("404", "Page not found", "This page does not exist."), body("404", lost, None, False)))
+    (out / "404.html").write_text(document(head("404", "Page not found", "This page does not exist."), body("404", lost, None, False) + "\n" + COUNTER))
     (out / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if LIVE else "Disallow: /\n") + (f"Sitemap: {SITE_URL}/sitemap.xml\n" if SITE_URL else ""))
     if SITE_URL:
         urls = "".join(f"<url><loc>{SITE_URL}/{'' if p[0] == 'index' else p[0]}</loc></url>" for p in PAGES)
