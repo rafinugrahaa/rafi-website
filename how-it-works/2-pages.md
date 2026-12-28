@@ -1,6 +1,6 @@
 # What is on each page
 
-This describes each page in short. The exact words are in `src/content.py`.
+This describes each page in short. The exact words are in `edit-here/content.py`.
 
 ## Home
 

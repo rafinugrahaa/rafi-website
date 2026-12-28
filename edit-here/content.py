@@ -1,4 +1,4 @@
-"""The words and layout of every page. Edit text here, then run build.py."""
+"""The words and layout of every page. Edit text here, then run build.py (in this folder)."""
 
 from html import escape
 from pathlib import Path
