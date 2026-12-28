@@ -581,14 +581,15 @@ summary::-webkit-details-marker {
 }
 /* recommendations */
 .rc {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 36px;
-  padding-top: 12px;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 48px;
+  align-items: center;
 }
-.rc .lead {
-  margin-top: 10px;
+.intro .lead {
+  margin-top: 16px;
+}
+.intro .lead a {
+  white-space: nowrap;
 }
 .note {
   display: inline-block;
@@ -601,46 +602,54 @@ summary::-webkit-details-marker {
   font-weight: 700;
 }
 .qts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.qt {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 0;
-  padding: 28px;
-  border-radius: 24px;
-  background: var(--light);
+  gap: 20px;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--mid);
 }
-.qt.sample {
-  border: 2px dashed var(--accent);
-  background: #ffffff;
+.qt {
+  max-width: 82%;
+  margin: 0;
+  animation: pop 0.5s cubic-bezier(0.2, 1.3, 0.5, 1) both;
+}
+.qt.me {
+  align-self: flex-start;
+}
+.qt.yo {
+  align-self: flex-end;
 }
 .qt blockquote {
   margin: 0;
+  padding: 16px 22px;
+  border-radius: 22px;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.me blockquote {
+  background: var(--ink);
+  color: #ffffff;
+  border-bottom-left-radius: 6px;
+}
+.yo blockquote {
+  background: #ffffff;
   color: var(--ink);
-  font-size: 19px;
-  line-height: 1.5;
-}
-.qt blockquote p::before {
-  content: "\201C";
-}
-.qt blockquote p::after {
-  content: "\201D";
+  border-bottom-right-radius: 6px;
 }
 .qt figcaption {
-  display: flex;
-  flex-direction: column;
-  padding-top: 16px;
-  border-top: 2px solid var(--line);
-  font-size: 15px;
+  margin-top: 8px;
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 1.4;
 }
-.how-met {
-  margin-top: 6px;
-  font-size: 13.5px;
+.qt figcaption span {
+  display: block;
+  font-size: 13px;
+}
+.yo figcaption {
+  text-align: right;
 }
 /* trading */
 .td {
@@ -1079,10 +1088,15 @@ summary::-webkit-details-marker {
     padding: 22px 18px;
   }
   .qts {
-    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 14px;
+    border-radius: 22px;
   }
   .qt {
-    padding: 22px;
+    max-width: 92%;
+  }
+  .qt blockquote {
+    padding: 13px 16px;
+    font-size: 15.5px;
   }
   .bb p {
     font-size: 15.5px;

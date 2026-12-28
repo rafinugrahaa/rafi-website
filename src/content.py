@@ -558,14 +558,14 @@ def recommendations():
     sample = not QUOTES
     note = '<p class="note up d1">Sample layout. No real recommendation has been added yet.</p>' if sample else ""
     cards = "\n".join(
-        f"""<figure class="qt{" sample" if sample else ""} up d{min(i + 2, 6)}">
+        f"""<figure class="qt {"me" if i % 2 == 0 else "yo"}" style="animation-delay: {0.2 + i * 0.35:.2f}s">
 <blockquote><p>{escape(q["quote"])}</p></blockquote>
-<figcaption><b>{escape(q["name"])}</b><span>{escape(q["title"])}</span><span class="how-met">{escape(q["how"])}</span></figcaption>
+<figcaption><b>{escape(q["name"])}</b>, {escape(q["title"])}<span>{escape(q["how"])}</span></figcaption>
 </figure>"""
         for i, q in enumerate(SAMPLE_QUOTES if sample else QUOTES)
     )
     return f"""<main class="main rc">
-<div>
+<div class="intro">
 <h1 class="up">What it’s like to work with me</h1>
 <p class="lead up d1">In the words of people I have worked with. <a href="{L}/details/recommendations/" target="_blank" rel="noopener">See my LinkedIn</a></p>
 {note}
