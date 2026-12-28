@@ -3,6 +3,7 @@
 Twelve plain web pages. No database and no accounts, so it can be hosted for free. Visits are counted with Cloudflare Web Analytics, which uses no cookies.
 
 - `src/content.py`: all the words and page layouts. Change text here.
+- Recommendations: add real quotes to `QUOTES` in `src/content.py`. The page appears on the live site once there is at least one.
 - `src/style.css`: colours, sizes and how pages adapt to phones.
 - `src/assets/`: photo, logos, font and the Sourdough whitepaper.
 - `build.py`: turns `src/` into the finished website in `dist/`.

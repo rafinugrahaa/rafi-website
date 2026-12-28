@@ -41,12 +41,19 @@ PAGES = [
     ("index", "Rafi Nugraha: I take new ideas to launch and help them grow", "Rafi Nugraha is a strategic partner to founders and product teams, with about 8 years across strategy, product, operations and Web3. Based in Jakarta.", c.home, None, False),
     ("work", "My work", "Six stories of setting direction, then making it happen, across Web3, logistics, advertising and education.", c.work, ("help", "How I can help"), False),
     *[(k, STORY_NAMES[k], STORY_DESCRIPTIONS[k], lambda k=k: c.story(k), c.SD[k]["nx"], True) for k in STORY_NAMES],
-    ("help", "How I can help", "Four ways Rafi Nugraha can help your team: strategy, product, business development and operations, each with a real example.", c.help_, ("trading", "Crypto trading"), False),
+    ("help", "How I can help", "Four ways Rafi Nugraha can help your team: strategy, product, business development and operations, each with a real example.", c.help_, ("recommendations", "Recommendations"), False),
+    ("recommendations", "Recommendations", "What people who have worked with Rafi Nugraha say about working together.", c.recommendations, ("trading", "Crypto trading"), False),
     ("trading", "Crypto trading", "How Rafi Nugraha trades crypto with rules: a stop-loss on every trade, and a stop at 2 trades or a 1.5% loss a day.", c.trading, ("about", "About"), False),
     ("about", "About", "Rafi Nugraha's career, from student programs and business development to leading product teams, with education and languages.", c.about, ("contact", "Get in touch"), False),
     ("contact", "Get in touch", "Have a role or a project in mind? Message Rafi Nugraha on LinkedIn. Based in Jakarta, open to remote work and relocation.", c.contact, None, False),
 ]
 NAV = [("index" if k == "home" else k, name) for k, name in c.PAGES]
+
+
+def leave_out_recommendations():
+    """Used by the live build while there is no real quote, so sample cards are never published."""
+    PAGES[:] = [(*p[:4], ("trading", "Crypto trading") if p[0] == "help" else p[4], p[5]) for p in PAGES if p[0] != "recommendations"]
+    NAV[:] = [n for n in NAV if n[0] != "recommendations"]
 
 
 def link(key, name, current, extra=""):
@@ -56,7 +63,7 @@ def link(key, name, current, extra=""):
 
 def body(key, main, nxt, is_story):
     current = "work" if is_story else key
-    nav = "\n".join(link(k, n, current) for k, n in NAV[1:5])
+    nav = "\n".join(link(k, n, current) for k, n in NAV[1:-1])
     phone_nav = "\n".join(link(k, n, current) for k, n in NAV)
     foot = ""
     if nxt:
@@ -141,6 +148,8 @@ def copy_files(out):
 
 def build_site():
     out = ROOT / "dist"
+    if not c.QUOTES:
+        leave_out_recommendations()
     copy_files(out)
     for key, title, description, render, nxt, is_story in PAGES:
         html = document(head(key, title, description), body(key, render(), nxt, is_story) + "\n" + COUNTER)
@@ -167,7 +176,7 @@ def build_preview():
     for key, title, _, render, nxt, is_story in PAGES:
         html = re.sub(r'href="(\w+)\.html"', r'href="#\1"', body(key, render(), nxt, is_story))
         parts.append(f'<template id="t-{key}" data-title="{full_title(key, title)}">\n{html}\n</template>')
-    about = "A private preview of a personal website with twelve pages: home, my work, six project stories, how I can help, crypto trading, about and contact. Clean black, white and warm grey look, with company logos and simple diagrams. Use the menu to move between pages."
+    about = "A private preview of a personal website with thirteen pages: home, my work, six project stories, how I can help, recommendations, crypto trading, about and contact. Clean black, white and warm grey look, with company logos and simple diagrams. Use the menu to move between pages."
     top = "\n".join([
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
