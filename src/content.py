@@ -1,5 +1,6 @@
 """The words and layout of every page. Edit text here, then run build.py."""
 
+from html import escape
 from pathlib import Path
 
 from PIL import Image
@@ -31,6 +32,7 @@ PAGES = [
     ("home", "Home"),
     ("work", "My work"),
     ("help", "How I can help"),
+    ("recommendations", "Recommendations"),
     ("trading", "Crypto trading"),
     ("about", "About"),
     ("contact", "Get in touch"),
@@ -529,6 +531,47 @@ def help_():
 {c(2,'Product','I find where users struggle, then lead the team that fixes it.',im('andalin',22),'Businesses came to Andalin to ship goods, but getting started and paying held them back.',['Interviewed users to see where they struggled.','Made getting started and paying the top priority.','Led 25 people to launch sign-up with just an email, and payment inside the system.'],'5x+','growth in monthly revenue, as a team','andalin','Andalin story')}
 {c(3,'Business development','I win customers no one has approached yet.',im('popbox',32),'PopBox sold advertising, but no one in sales had approached Sosro, Unilever or Giant.',['Reached all three brands through cold emails and calls.','Presented why they should advertise with PopBox, then negotiated the price.','Looked after all three relationships once they signed.'],'3','major brands signed for the first time','popbox','PopBox story')}
 {c(4,'Operations','I run a program day to day and help it grow.',im('aiesec',17),'AIESEC needed to place more students on internships abroad.',['Ran the student exchange program with a team of 2.','Found students through social media ads and word of mouth.','Approached universities that already had programs abroad, with cold selling.'],'+30%','students placed abroad','aiesec','AIESEC story')}
+</div>
+</main>"""
+
+
+# ---------- recommendations
+# Real quotes only, in the person's exact words, and only once they have agreed to be quoted.
+# While this list is empty the live site has no Recommendations page. Add one like this:
+#     {"quote": "...", "name": "...", "title": "Job title, Company", "how": "We worked together at ..."},
+# Excerpts in each person's exact words, from the LinkedIn recommendations Rafi received.
+QUOTES = [
+    {"quote": "He knows how to manage expectations. His calmness and politeness in communicating is one of his strengths.", "name": "Ivhan Famly Gunawan", "title": "Co-Founder & CTO, Andalin", "how": "Was my mentor"},
+    {"quote": "His exemplary communication skills greatly benefit both the team and the company, as he adeptly connects stakeholders, customers, and our team to achieve a unified understanding.", "name": "Juliana Putri", "title": "Product Designer", "how": "Worked with me on the same team at Andalin"},
+    {"quote": "His impressive sense of diplomacy allowed him to quickly grasp our needs and to bridge between different and often times demanding stakeholders, which proved invaluable in product development.", "name": "Deniza Ariani", "title": "Contracts Management and Legal Counsel", "how": "Worked with me at Andalin, from the legal team"},
+    {"quote": "Rafi has a knack for breaking down complex problems and keeping everyone aligned. I’d gladly recommend him to any team looking for a passionate and reliable product leader.", "name": "Miftahul Arifin", "title": "Senior Backend Engineer", "how": "Worked with me on the same team at S16 Research Ventures"},
+]
+# Empty cards that show the layout. They appear only in the private preview.
+SAMPLE_QUOTES = [
+    {"quote": "A manager’s words go here: two or three sentences on how you lead work and make decisions.", "name": "Manager’s name", "title": "Job title, company", "how": "Managed me at this company"},
+    {"quote": "A teammate’s words go here: two or three sentences on what it was like to build something with you.", "name": "Teammate’s name", "title": "Job title, company", "how": "Worked in my team"},
+    {"quote": "A partner’s or client’s words go here: two or three sentences on what you delivered for them.", "name": "Partner’s name", "title": "Job title, company", "how": "Was a partner or client"},
+]
+
+
+def recommendations():
+    sample = not QUOTES
+    note = '<p class="note up d1">Sample layout. No real recommendation has been added yet.</p>' if sample else ""
+    cards = "\n".join(
+        f"""<figure class="qt {"me" if i % 2 == 0 else "yo"}" style="animation-delay: {0.2 + i * 0.35:.2f}s">
+<blockquote><p>{escape(q["quote"])}</p></blockquote>
+<figcaption><b>{escape(q["name"])}</b>, {escape(q["title"])}<span>{escape(q["how"])}</span></figcaption>
+</figure>"""
+        for i, q in enumerate(SAMPLE_QUOTES if sample else QUOTES)
+    )
+    return f"""<main class="main rc">
+<div class="intro">
+<h1 class="up">What it’s like to work with me</h1>
+<p class="lead up d1">In the words of people I have worked with. <a href="{L}/details/recommendations/" target="_blank" rel="noopener">See my LinkedIn</a></p>
+{note}
+</div>
+<div class="qts">
+{cards}
 </div>
 </main>"""
 
