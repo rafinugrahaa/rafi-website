@@ -546,29 +546,18 @@ QUOTES = [
     {"quote": "His impressive sense of diplomacy allowed him to quickly grasp our needs and to bridge between different and often times demanding stakeholders, which proved invaluable in product development.", "name": "Deniza Ariani", "title": "Contracts Management and Legal Counsel", "how": "Worked with me at Andalin, from the legal team"},
     {"quote": "Rafi has a knack for breaking down complex problems and keeping everyone aligned. I’d gladly recommend him to any team looking for a passionate and reliable product leader.", "name": "Miftahul Arifin", "title": "Senior Backend Engineer", "how": "Worked with me on the same team at S16 Research Ventures"},
 ]
-# Empty cards that show the layout. They appear only in the private preview.
-SAMPLE_QUOTES = [
-    {"quote": "A manager’s words go here: two or three sentences on how you lead work and make decisions.", "name": "Manager’s name", "title": "Job title, company", "how": "Managed me at this company"},
-    {"quote": "A teammate’s words go here: two or three sentences on what it was like to build something with you.", "name": "Teammate’s name", "title": "Job title, company", "how": "Worked in my team"},
-    {"quote": "A partner’s or client’s words go here: two or three sentences on what you delivered for them.", "name": "Partner’s name", "title": "Job title, company", "how": "Was a partner or client"},
-]
-
-
 def recommendations():
-    sample = not QUOTES
-    note = '<p class="note up d1">Sample layout. No real recommendation has been added yet.</p>' if sample else ""
     cards = "\n".join(
         f"""<figure class="qt {"me" if i % 2 == 0 else "yo"}" style="animation-delay: {0.2 + i * 0.35:.2f}s">
 <blockquote><p>{escape(q["quote"])}</p></blockquote>
 <figcaption><b>{escape(q["name"])}</b>, {escape(q["title"])}<span>{escape(q["how"])}</span></figcaption>
 </figure>"""
-        for i, q in enumerate(SAMPLE_QUOTES if sample else QUOTES)
+        for i, q in enumerate(QUOTES)
     )
     return f"""<main class="main rc">
 <div class="intro">
 <h1 class="up">What it’s like to work with me</h1>
 <p class="lead up d1">In the words of people I have worked with. <a href="{L}/details/recommendations/" target="_blank" rel="noopener">See my LinkedIn</a></p>
-{note}
 </div>
 <div class="qts">
 {cards}
