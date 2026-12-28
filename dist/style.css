@@ -591,16 +591,6 @@ summary::-webkit-details-marker {
 .intro .lead a {
   white-space: nowrap;
 }
-.note {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: var(--mid);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 700;
-}
 .qts {
   display: flex;
   flex-direction: column;

@@ -1,12 +1,10 @@
 """Builds the website.
 
-  python build.py            writes the website to dist/
-  python build.py --preview  writes preview/, one page that holds the whole site, for private review
+  python build.py    writes the website to dist/
 
 Needs Python 3.10+ and Pillow (pip install pillow).
 """
 import json
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -51,7 +49,7 @@ NAV = [("index" if k == "home" else k, name) for k, name in c.PAGES]
 
 
 def leave_out_recommendations():
-    """Used by the live build while there is no real quote, so sample cards are never published."""
+    """Used while there is no real quote, so the site never shows an empty page."""
     PAGES[:] = [(*p[:4], ("trading", "Crypto trading") if p[0] == "help" else p[4], p[5]) for p in PAGES if p[0] != "recommendations"]
     NAV[:] = [n for n in NAV if n[0] != "recommendations"]
 
@@ -167,27 +165,5 @@ def build_site():
     return out
 
 
-def build_preview():
-    """All pages in one file. Links between pages become #links, which the private viewer supports."""
-    out = ROOT / "preview"
-    copy_files(out)
-    shutil.copy(ROOT / "src/preview.js", out / "preview.js")
-    parts = []
-    for key, title, _, render, nxt, is_story in PAGES:
-        html = re.sub(r'href="(\w+)\.html"', r'href="#\1"', body(key, render(), nxt, is_story))
-        parts.append(f'<template id="t-{key}" data-title="{full_title(key, title)}">\n{html}\n</template>')
-    about = "A private preview of a personal website with thirteen pages: home, my work, six project stories, how I can help, recommendations, crypto trading, about and contact. Clean black, white and warm grey look, with company logos and simple diagrams. Use the menu to move between pages."
-    top = "\n".join([
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        "<title>Rafi Nugraha website preview</title>",
-        f'<meta name="claude:search" content="{about}">',
-        '<link rel="stylesheet" href="style.css">',
-    ])
-    scripts = '<script src="site.js"></script>\n<script src="preview.js"></script>'
-    (out / "index.html").write_text(document(top, '<div id="root"></div>\n' + "\n".join(parts) + "\n" + scripts))
-    return out
-
-
 if __name__ == "__main__":
-    print("Wrote", build_preview() if "--preview" in sys.argv else build_site())
+    print("Wrote", build_site())
