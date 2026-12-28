@@ -1,6 +1,6 @@
 # How it looks and behaves
 
-## Look (`src/style.css`)
+## Look (`edit-here/style.css`)
 
 ```text
 COLOURS: white background, near-black headings, warm greys for panels and accents
@@ -32,7 +32,7 @@ IF the screen is very small:
     tighten the cards so nothing spills off the side
 ```
 
-## The only interactive script (`src/site.js`)
+## The only interactive script (`edit-here/site.js`)
 
 ```text
 WHEN the phone menu is open:

@@ -1,12 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Tells Cloudflare to serve the finished website in dist/.
+  // Tells Cloudflare to serve the finished website in live-site/.
   "name": "portfolio",
   "compatibility_date": "2026-12-25",
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
-    "directory": "./dist/",
+    "directory": "./live-site/",
     "not_found_handling": "404-page"
   }
 }

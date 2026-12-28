@@ -1,6 +1,6 @@
 """Builds the website.
 
-  python build.py    writes the website to dist/
+  python edit-here/build.py    writes the website to live-site/
 
 Needs Python 3.10+ and Pillow (pip install pillow).
 """
@@ -9,8 +9,9 @@ import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-sys.path.insert(0, str(ROOT / "src"))
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.dont_write_bytecode = True  # keeps Python's temporary files out of this folder
 import content as c  # noqa: E402
 
 # True lets search engines list the site.
@@ -139,13 +140,13 @@ def document(head_html, body_html):
 
 def copy_files(out):
     shutil.rmtree(out, ignore_errors=True)
-    shutil.copytree(ROOT / "src/assets", out / "assets")
+    shutil.copytree(HERE / "assets", out / "assets")
     for name in ("style.css", "site.js", "favicon.svg"):
-        shutil.copy(ROOT / "src" / name, out / name)
+        shutil.copy(HERE / name, out / name)
 
 
 def build_site():
-    out = ROOT / "dist"
+    out = HERE.parent / "live-site"
     if not c.QUOTES:
         leave_out_recommendations()
     copy_files(out)

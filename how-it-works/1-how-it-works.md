@@ -1,22 +1,22 @@
 # How the site is put together
 
-## Building it (`build.py`)
+## Building it (`edit-here/build.py`)
 
 ```text
 TO BUILD THE WEBSITE:
-    empty the dist folder
+    empty the live-site folder
     copy into it the photo, logos, font, whitepaper, styles, small script and tab icon
 
     IF there are no real recommendations:
         leave out the Recommendations page and its menu link
 
     FOR EACH page:
-        take its words and layout from src/content.py
+        take its words and layout from edit-here/content.py
         add the top menu
         add the link to the next page, if it has one
         add the title and description that search engines and link previews show
         add the visitor counter (no cookies)
-        save it as a finished page in dist
+        save it as a finished page in live-site
 
     make a "This page does not exist" page
     make the two files that help search engines find every page
@@ -26,7 +26,7 @@ TO BUILD THE WEBSITE:
 
 ```text
 WHEN a change reaches the main branch on GitHub:
-    Cloudflare takes the dist folder
+    Cloudflare takes the live-site folder
     Cloudflare publishes it at portfolio.rafinugraha.workers.dev
 
 WHEN someone asks for an address that does not exist:
